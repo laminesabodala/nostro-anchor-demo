@@ -1,14 +1,14 @@
 # Nostro on Stellar: milestones and budget
 
-Three tranches from December 5, 2026 to April 6, 2027. Total budget: $118,000 (tranche 1: $41,300; tranche 2: $49,600; tranche 3: $27,100). Components and building blocks carry the names used in the architecture.
+Three tranches from December 5, 2026 to April 6, 2027. Total budget: $115,000 (tranche 1: $41,300; tranche 2: $49,600; tranche 3: $24,100). Components and building blocks carry the names used in the architecture.
 
 ---
 
 ## Tranche 1 — Stellar core: Anchor Platform, DFNS and Bridge implemented ($41,300)
 
-### 1.1 Anchor Platform 5.0 and business callbacks: restricted SEP-10, SEP-38 quotes in USDC, EURC, USDT0 and EURCV, stellar-anchor-tests
+### 1.1 Anchor Platform 5.0 and business callbacks: restricted SEP-10, SEP-38 quotes in USDC, EURC and USDT0, stellar-anchor-tests
 
-**Description.** Upgrade of the receiving anchor from version 2.11.2 to 5.0 (pinned by digest), with the production configuration: mandatory client attribution and domain allow list on SEP-10, signed and verified callbacks, events processed idempotently by ID and stage, state transitions only forward through the JSON-RPC `notify_*` methods. The `GET /rate` callback serves firm quotes per accepted asset: USDC at the payout bank's rate plus the route fee, EURC and EURCV at the fixed peg minus the route fee, USDT0 at the conversion price to USDC returned by Stellar Broker's quoting API, with a protection margin and a maximum to spend. `/sep31/info` and `/sep38/info` expose the four assets (EURCV on the routes that list it) and the `bank_account` and `mobile_money` methods. The official `stellar-anchor-tests` suite runs in CI on SEP-1, 10, 12, 31 and 38.
+**Description.** Upgrade of the receiving anchor from version 2.11.2 to 5.0 (pinned by digest), with the production configuration: mandatory client attribution and domain allow list on SEP-10, signed and verified callbacks, events processed idempotently by ID and stage, state transitions only forward through the JSON-RPC `notify_*` methods. The `GET /rate` callback serves firm quotes per accepted asset: USDC at the payout bank's rate plus the route fee, EURC at the fixed peg minus the route fee, USDT0 at the conversion price to USDC returned by Stellar Broker's quoting API, with a protection margin and a maximum to spend. `/sep31/info` and `/sep38/info` expose the three assets and the `bank_account` and `mobile_money` methods. The official `stellar-anchor-tests` suite runs in CI on SEP-1, 10, 12, 31 and 38.
 
 **How completion is measured.**
 - The testnet sandbox answers on Anchor Platform 5.0 and the run of October 20, 2026 (six-step quickstart) replays identically after the testnet reset of December 16, 2026 (accounts recreated), signed result archived in the repository.
@@ -124,7 +124,7 @@ Three tranches from December 5, 2026 to April 6, 2027. Total budget: $118,000 (t
 
 ---
 
-## Tranche 3 — Mainnet: every building block in production ($27,100)
+## Tranche 3 — Mainnet: every building block in production ($24,100)
 
 ### 3.1 Mainnet launch: anchor, DFNS, first Bridge route and USDT0 route
 
@@ -154,14 +154,13 @@ Three tranches from December 5, 2026 to April 6, 2027. Total budget: $118,000 (t
 
 **Delivery date.** March 30, 2027
 
-### 3.3 EURCV route and integration guide for payment businesses
+### 3.3 Integration guide for payment businesses
 
-**Description.** EURCV route for a payout bank that holds a redemption account at the issuer: the bank's EURCV receiving account at DFNS with redemption at SG-FORGE as the only allowed destination, presentation for redemption, `/sep31/info` listing EURCV on that route only, pinned issuer. Public integration guide for a payment business: discovery, SEP-10, SEP-12, quotes in four assets, settlement instruction, USDT0 conversion before payment, arrival from another chain, tracking, failure cases and refunds, with a reference client.
+**Description.** Public integration guide for a payment business: discovery, SEP-10, SEP-12, quotes in three assets (USDC, EURC, USDT0), settlement instruction, USDT0 conversion before payment, arrival from another chain, tracking, failure cases and refunds, with a reference client published in the repository.
 
 **How completion is measured.**
-- An EURCV payment of a few units run by the team on mainnet to the route's receiving account, then presented for redemption, Stellar hash and redemption reference published.
-- An EURCV payment on a route that does not list it is refused at quote time (public test).
-- The integration guide is public and the reference client runs a complete testnet SEP-31 payment end to end, including a quoted conversion before payment.
+- The integration guide is public and the reference client runs a complete testnet SEP-31 payment end to end, including a quoted conversion before payment (hashes published).
+- A payment business following the guide alone, without our help, completes a testnet SEP-31 payment from its own wallet (public test, hash published).
 
 **Budget.** $6,500
 
