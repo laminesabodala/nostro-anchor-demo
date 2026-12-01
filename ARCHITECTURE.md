@@ -2,6 +2,7 @@
 
 Team: Lamine Tall, CEO, anchor and backend ([laminesabodala](https://github.com/laminesabodala)); James Kokou Gaglo, backend and DevOps ([freemanpolys](https://github.com/freemanpolys)); Ibrahima Ciss, CTO, mobile application and client-side integration ([Bionik6](https://github.com/Bionik6)). Sandbox: [sandbox-api.nostro.finance](https://sandbox-api.nostro.finance/.well-known/stellar.toml) and [developer documentation](https://nostro.mintlify.site/quickstart).
 
+
 Repository: [nostro-anchor-demo](https://github.com/laminesabodala/nostro-anchor-demo) (anchor code, evidence of the 20 October 2026 run, MILESTONES.md).
 
 This document has two parts. The first explains the service and the path of the money. The second is the technical annex: accounts, interfaces, payment states, data model, threats and acceptance tests.
